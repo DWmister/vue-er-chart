@@ -1,0 +1,77 @@
+import { defineConfig } from 'vitepress';
+import { fileURLToPath, URL } from 'node:url';
+
+export default defineConfig({
+  title: 'Vue ER Chart',
+  description:
+    'Vue 3 field-level ER chart component with an infinite canvas and fullscreen editing.',
+  locales: {
+    root: {
+      label: 'English',
+      lang: 'en-US',
+      title: 'Vue ER Chart',
+      description:
+        'Vue 3 field-level ER chart component with an infinite canvas and fullscreen editing.',
+    },
+    zh: {
+      label: '中文',
+      lang: 'zh-CN',
+      link: '/zh/',
+      title: 'Vue ER Chart',
+      description: '支持无限画布和全屏编辑的 Vue 3 字段级 ER 图组件。',
+    },
+  },
+  cacheDir: fileURLToPath(
+    new URL('../../node_modules/.vite-vitepress', import.meta.url),
+  ),
+  themeConfig: {
+    langMenuLabel: 'Change language',
+    locales: {
+      root: {
+        label: 'English',
+        nav: [
+          { text: 'Guide', link: '/' },
+          {
+            text: 'GitHub',
+            link: 'https://github.com/DWmister/vue-er-chart',
+          },
+          { text: '中文', link: '/zh/' },
+        ],
+        sidebar: [
+          {
+            text: 'Guide',
+            items: [{ text: 'Getting started', link: '/' }],
+          },
+        ],
+      },
+      zh: {
+        label: '中文',
+        langMenuLabel: '切换语言',
+        nav: [
+          { text: '指南', link: '/zh/' },
+          {
+            text: 'GitHub',
+            link: 'https://github.com/DWmister/vue-er-chart',
+          },
+          { text: 'English', link: '/' },
+        ],
+        sidebar: [
+          {
+            text: '指南',
+            items: [{ text: '开始使用', link: '/zh/' }],
+          },
+        ],
+      },
+    },
+    outline: { level: [2, 3] },
+  },
+  vite: {
+    resolve: {
+      alias: {
+        'vue-er-chart': fileURLToPath(
+          new URL('../../src/index.ts', import.meta.url),
+        ),
+      },
+    },
+  },
+});
