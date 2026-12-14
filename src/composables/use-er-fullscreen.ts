@@ -1,10 +1,13 @@
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 export interface ErFullscreenOptions {
-  editable: () => boolean;
+  /** 全屏壳是否处于激活状态（编辑全屏或只读查看全屏）。 */
+  active: () => boolean;
+  /** 激活状态下按下 ESC 时触发。 */
+  onEscape?: () => void;
 }
 
-/** 编辑全屏壳的 body 滚动锁、焦点进入/Tab 循环与恢复。 */
+/** 全屏壳的 body 滚动锁、焦点进入/Tab 循环、ESC 退出与恢复。 */
 export function useErFullscreen(options: ErFullscreenOptions) {
   const rootRef = ref<HTMLElement | null>(null);
 
@@ -12,7 +15,7 @@ export function useErFullscreen(options: ErFullscreenOptions) {
   let previousFocus: HTMLElement | null = null;
 
   const isBrowser = (): boolean => typeof document !== 'undefined';
-  const isEditable = (): boolean => isBrowser() && options.editable();
+  const isActive = (): boolean => isBrowser() && options.active();
 
   function focusRoot() {
     nextTick(() => {
@@ -48,11 +51,27 @@ export function useErFullscreen(options: ErFullscreenOptions) {
     else unlock();
   }
 
-  watch(options.editable, sync, { immediate: true, flush: 'post' });
+  watch(options.active, sync, { immediate: true, flush: 'post' });
   onBeforeUnmount(unlock);
 
+  /** 全屏不依赖焦点，ESC 在 window 上监听。 */
+  function onWindowKeydown(event: KeyboardEvent) {
+    if (!isActive() || event.key !== 'Escape') return;
+    options.onEscape?.();
+  }
+
+  onMounted(() => {
+    if (typeof window === 'undefined') return;
+    window.addEventListener('keydown', onWindowKeydown);
+  });
+
+  onBeforeUnmount(() => {
+    if (typeof window === 'undefined') return;
+    window.removeEventListener('keydown', onWindowKeydown);
+  });
+
   function onKeydown(event: KeyboardEvent) {
-    if (!isEditable() || event.key !== 'Tab') return;
+    if (!isActive() || event.key !== 'Tab') return;
 
     const root = rootRef.value;
     if (!root) return;

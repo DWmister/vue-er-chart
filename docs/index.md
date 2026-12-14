@@ -13,6 +13,8 @@ A Vue 3 component for field-level entity relationship diagrams. It uses HTML
 table cards, a CSS-transform infinite canvas and an SVG relation layer.
 
 - Read-only by default: automatic layout, zoom, pan, table dragging and PK/FK badges.
+- Read-only fullscreen view: a bottom-right icon expands the diagram to the
+  viewport; press `Esc` or click the same icon to exit.
 - `editable`: fullscreen table, field and relationship editing.
 - Cross-database relations, same-name tables in different databases and
   viewport culling for larger diagrams.
@@ -66,6 +68,8 @@ Editing rules:
 - Drag a table card to move it inside the canvas.
 - With the canvas focused, `+` / `-` zoom and `0` resets the layout.
 - The read-only view keeps zoom/reset controls but exposes no mutation entry points.
+- Click the expand icon in the bottom-right corner of the read-only chart to open
+  the fullscreen view; `Esc` or the same corner icon returns to the embedded size.
 
 ## API
 

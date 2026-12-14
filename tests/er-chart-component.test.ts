@@ -21,6 +21,8 @@ const tableNode = () => read(join(erDir, 'components/er-table-node.vue'));
 const relationLayer = () =>
   read(join(erDir, 'components/er-relation-layer.vue'));
 const toolbar = () => read(join(erDir, 'components/er-toolbar.vue'));
+const fullscreenButton = () =>
+  read(join(erDir, 'components/er-fullscreen-button.vue'));
 const inspector = () => read(join(erDir, 'components/er-inspector.vue'));
 const tableEditor = () => read(join(erDir, 'components/er-table-editor.vue'));
 const tableMetaForm = () =>
@@ -134,6 +136,25 @@ describe('ErChart read-only component contract', () => {
     expect(editorComposable()).toContain('validateTableDraft');
     expect(editorComposable()).toContain('updateTable');
     expect(editorComposable()).toContain('requestExit');
+  });
+
+  it('adds a read-only fullscreen view toggle with ESC and icon exit', () => {
+    const source = erChart();
+    const button = fullscreenButton();
+
+    expect(source).toContain('ErFullscreenButton');
+    expect(source).toContain('viewFullscreen');
+    expect(source).toContain('shellFullscreen');
+    expect(source).toContain(':disabled="!shellFullscreen"');
+    expect(source).toContain('v-if="!props.editable"');
+    expect(source).toContain('onEscape');
+    expect(button).toContain('er-fullscreen-button');
+    expect(button).toContain('全屏查看');
+    expect(button).toContain('退出全屏');
+    expect(button).toContain(':aria-label="label()"');
+    expect(fullscreenComposable()).toContain("'Escape'");
+    expect(fullscreenComposable()).toContain('window.addEventListener');
+    expect(fullscreenComposable()).toContain('options.onEscape?.()');
   });
 
   it('provides the panel shell, table meta form, field editor and confirm dialog', () => {

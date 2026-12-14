@@ -16,6 +16,8 @@ the default; opt in to a fullscreen editor for tables, fields and relationships.
 
 - Vue 3 + TypeScript, no diagram runtime dependency.
 - Read-only by default: automatic layout, zoom, pan and table dragging.
+- Read-only fullscreen view: a bottom-right toggle expands the diagram; press
+  `Esc` or click the toggle again to exit.
 - Fullscreen editing: create/update/delete tables, fields and relations.
 - Field-level relations with stable IDs; renaming a table or field does not break links.
 - Cross-database relations and same-name tables in different databases.
@@ -207,6 +209,8 @@ opening panels and form input are local view state.
 - Drag table card: move it on the canvas.
 - Focus the canvas: `+` / `-` zoom, `0` reset layout and center.
 - Read-only mode keeps zoom/reset controls but exposes no create/edit entry points.
+- Read-only fullscreen view: click the expand icon in the bottom-right corner;
+  press `Esc` or click the same corner icon to exit.
 
 ## Local development
 

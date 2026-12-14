@@ -16,6 +16,7 @@ import { useErEditor } from '../composables/use-er-editor';
 import { useErFullscreen } from '../composables/use-er-fullscreen';
 import ErCanvas from './er-canvas.vue';
 import ErToolbar from './er-toolbar.vue';
+import ErFullscreenButton from './er-fullscreen-button.vue';
 import ErInspector from './er-inspector.vue';
 import ErTableEditor from './er-table-editor.vue';
 import ErRelationEditor from './er-relation-editor.vue';
@@ -76,10 +77,35 @@ const editor = useErEditor({
   onExitEdit: () => emit('update:editable', false),
 });
 
+/** 只读态的独立全屏查看状态，与编辑全屏互斥。 */
+const viewFullscreen = ref(false);
+const shellFullscreen = computed(() => props.editable || viewFullscreen.value);
+const shellLabel = computed(() => {
+  if (props.editable) return 'ER 图编辑器';
+  if (viewFullscreen.value) return 'ER 图全屏查看';
+  return undefined;
+});
+
 const fullscreen = useErFullscreen({
-  editable: () => props.editable,
+  active: () => shellFullscreen.value,
+  onEscape: () => exitViewFullscreen(),
 });
 const shellRef = fullscreen.rootRef;
+
+function enterViewFullscreen() {
+  if (props.editable) return;
+  viewFullscreen.value = true;
+}
+
+function exitViewFullscreen() {
+  viewFullscreen.value = false;
+}
+
+function toggleViewFullscreen() {
+  if (viewFullscreen.value) exitViewFullscreen();
+  else enterViewFullscreen();
+}
+
 const chartRootRef = ref<HTMLElement | null>(null);
 
 const selectedTableId = ref<string | null>(null);
@@ -332,41 +358,50 @@ watch(
   },
 );
 
-watch(
-  () => props.editable,
-  async () => {
-    pendingModeFit.value = true;
-    hasFit.value = false;
+/** 容器尺寸变化后按新视口重新适配内容。 */
+function scheduleModeFit() {
+  pendingModeFit.value = true;
+  hasFit.value = false;
 
-    await nextTick();
-
+  nextTick(() => {
     if (typeof requestAnimationFrame !== 'function') {
-      if (fitContent()) pendingModeFit.value = false;
+      fitContent();
       return;
     }
 
     requestAnimationFrame(() => {
       fitContent();
     });
+  });
+}
+
+watch(
+  () => props.editable,
+  (editable) => {
+    // 进入编辑全屏时收起只读全屏，避免退出编辑后仍停留在全屏壳中。
+    if (editable) viewFullscreen.value = false;
+    scheduleModeFit();
   },
 );
+
+watch(viewFullscreen, scheduleModeFit);
 </script>
 
 <template>
-  <Teleport to="body" :disabled="!props.editable">
+  <Teleport to="body" :disabled="!shellFullscreen">
     <div
       ref="shellRef"
       class="er-chart-shell"
-      :class="{ 'er-chart-shell--fullscreen': props.editable }"
-      :role="props.editable ? 'dialog' : undefined"
-      :aria-modal="props.editable ? 'true' : undefined"
-      :aria-label="props.editable ? 'ER 图编辑器' : undefined"
-      :tabindex="props.editable ? -1 : undefined"
+      :class="{ 'er-chart-shell--fullscreen': shellFullscreen }"
+      :role="shellFullscreen ? 'dialog' : undefined"
+      :aria-modal="shellFullscreen ? 'true' : undefined"
+      :aria-label="shellLabel"
+      :tabindex="shellFullscreen ? -1 : undefined"
       @keydown="fullscreen.onKeydown"
     >
       <er-chart-wrapper
-        :width="props.editable ? '100%' : props.width"
-        :height="props.editable ? '100%' : props.height"
+        :width="shellFullscreen ? '100%' : props.width"
+        :height="shellFullscreen ? '100%' : props.height"
         @resize="handleResize"
       >
         <div
@@ -416,6 +451,12 @@ watch(
             @create-table="handleCreateTable"
             @create-relation="handleCreateRelation"
             @exit-edit="handleExitEdit"
+          />
+
+          <er-fullscreen-button
+            v-if="!props.editable"
+            :fullscreen="viewFullscreen"
+            @toggle="toggleViewFullscreen"
           />
 
           <div v-if="!diagram.hasTables.value" class="er-chart__empty">
