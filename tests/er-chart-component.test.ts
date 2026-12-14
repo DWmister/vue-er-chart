@@ -157,6 +157,14 @@ describe('ErChart read-only component contract', () => {
     expect(fullscreenComposable()).toContain('options.onEscape?.()');
   });
 
+  it('captures focus before teleporting the fullscreen shell', () => {
+    const source = fullscreenComposable();
+
+    expect(source).toContain('focusBeforeLock');
+    expect(source).toContain("flush: 'pre'");
+    expect(source).toContain('focusBeforeLock ??');
+  });
+
   it('provides the panel shell, table meta form, field editor and confirm dialog', () => {
     expect(inspector()).toContain('role="dialog"');
     expect(inspector()).toContain('aria-modal="false"');

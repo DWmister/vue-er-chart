@@ -13,6 +13,7 @@ export function useErFullscreen(options: ErFullscreenOptions) {
 
   let previousOverflow: string | null = null;
   let previousFocus: HTMLElement | null = null;
+  let focusBeforeLock: HTMLElement | null = null;
 
   const isBrowser = (): boolean => typeof document !== 'undefined';
   const isActive = (): boolean => isBrowser() && options.active();
@@ -27,9 +28,11 @@ export function useErFullscreen(options: ErFullscreenOptions) {
     if (!isBrowser() || previousOverflow !== null) return;
     previousOverflow = document.body.style.overflow;
     previousFocus =
-      document.activeElement instanceof HTMLElement
+      focusBeforeLock ??
+      (document.activeElement instanceof HTMLElement
         ? document.activeElement
-        : null;
+        : null);
+    focusBeforeLock = null;
     document.body.style.overflow = 'hidden';
     focusRoot();
   }
@@ -50,6 +53,20 @@ export function useErFullscreen(options: ErFullscreenOptions) {
     if (active) lock();
     else unlock();
   }
+
+  // 外壳会被 Teleport 移动，移动瞬间焦点可能掉到 body；
+  // 在渲染前记录焦点，退出全屏后才能准确还给触发元素。
+  watch(
+    options.active,
+    (active) => {
+      if (!active || !isBrowser()) return;
+      focusBeforeLock =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+    },
+    { flush: 'pre' },
+  );
 
   watch(options.active, sync, { immediate: true, flush: 'post' });
   onBeforeUnmount(unlock);
