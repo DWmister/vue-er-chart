@@ -2,7 +2,7 @@
 
 English | [中文](./README.zh-CN.md)
 
-[GitHub](https://github.com/DWmister/vue-er-chart) · [Documentation](https://github.com/DWmister/vue-er-chart/tree/main/docs)
+[GitHub](https://github.com/DWmister/vue-er-chart) · [Documentation](https://dwmister.github.io/vue-er-chart/)
 
 A Vue 3 component for field-level entity relationship diagrams.
 

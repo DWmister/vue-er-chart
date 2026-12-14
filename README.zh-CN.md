@@ -2,7 +2,7 @@
 
 [English](./README.md) | 中文
 
-[GitHub](https://github.com/DWmister/vue-er-chart) · [文档](https://github.com/DWmister/vue-er-chart/tree/main/docs)
+[GitHub](https://github.com/DWmister/vue-er-chart) · [文档](https://dwmister.github.io/vue-er-chart/)
 
 一个基于 Vue 3 的字段级 ER 图组件。
 

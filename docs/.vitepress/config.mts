@@ -1,7 +1,20 @@
 import { defineConfig } from 'vitepress';
 import { fileURLToPath, URL } from 'node:url';
 
+/**
+ * GitHub Pages 项目页默认位于 /vue-er-chart/。
+ * 自定义域名或用户站可用 DOCS_BASE 覆盖（如 DOCS_BASE=/）。
+ */
+function resolveBase(raw: string | undefined): string {
+  const value = raw?.trim() || '/vue-er-chart/';
+  const withLeadingSlash = value.startsWith('/') ? value : `/${value}`;
+  return withLeadingSlash.endsWith('/')
+    ? withLeadingSlash
+    : `${withLeadingSlash}/`;
+}
+
 export default defineConfig({
+  base: resolveBase(process.env.DOCS_BASE),
   title: 'Vue ER Chart',
   description:
     'Vue 3 field-level ER chart component with an infinite canvas and fullscreen editing.',
