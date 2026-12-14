@@ -25,6 +25,24 @@ export default defineConfig({
       title: 'Vue ER Chart',
       description:
         'Vue 3 field-level ER chart component with an infinite canvas and fullscreen editing.',
+      themeConfig: {
+        nav: [
+          { text: 'Docs', link: '/guide/', activeMatch: '/guide/' },
+          {
+            text: 'GitHub',
+            link: 'https://github.com/DWmister/vue-er-chart',
+          },
+          { text: '中文', link: '/zh/' },
+        ],
+        sidebar: {
+          '/guide/': [
+            {
+              text: 'Guide',
+              items: [{ text: 'Getting started', link: '/guide/' }],
+            },
+          ],
+        },
+      },
     },
     zh: {
       label: '中文',
@@ -32,6 +50,25 @@ export default defineConfig({
       link: '/zh/',
       title: 'Vue ER Chart',
       description: '支持无限画布和全屏编辑的 Vue 3 字段级 ER 图组件。',
+      themeConfig: {
+        langMenuLabel: '切换语言',
+        nav: [
+          { text: '文档', link: '/zh/guide/', activeMatch: '/zh/guide/' },
+          {
+            text: 'GitHub',
+            link: 'https://github.com/DWmister/vue-er-chart',
+          },
+          { text: 'English', link: '/' },
+        ],
+        sidebar: {
+          '/zh/guide/': [
+            {
+              text: '指南',
+              items: [{ text: '开始使用', link: '/zh/guide/' }],
+            },
+          ],
+        },
+      },
     },
   },
   cacheDir: fileURLToPath(
@@ -39,43 +76,6 @@ export default defineConfig({
   ),
   themeConfig: {
     langMenuLabel: 'Change language',
-    locales: {
-      root: {
-        label: 'English',
-        nav: [
-          { text: 'Guide', link: '/' },
-          {
-            text: 'GitHub',
-            link: 'https://github.com/DWmister/vue-er-chart',
-          },
-          { text: '中文', link: '/zh/' },
-        ],
-        sidebar: [
-          {
-            text: 'Guide',
-            items: [{ text: 'Getting started', link: '/' }],
-          },
-        ],
-      },
-      zh: {
-        label: '中文',
-        langMenuLabel: '切换语言',
-        nav: [
-          { text: '指南', link: '/zh/' },
-          {
-            text: 'GitHub',
-            link: 'https://github.com/DWmister/vue-er-chart',
-          },
-          { text: 'English', link: '/' },
-        ],
-        sidebar: [
-          {
-            text: '指南',
-            items: [{ text: '开始使用', link: '/zh/' }],
-          },
-        ],
-      },
-    },
     outline: { level: [2, 3] },
   },
   vite: {

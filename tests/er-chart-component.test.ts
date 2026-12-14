@@ -36,7 +36,7 @@ const fullscreenComposable = () =>
   read(join(erDir, 'composables/use-er-fullscreen.ts'));
 const packageEntry = () => read(join(root, 'src/index.ts'));
 const packageJson = () => read(join(root, 'package.json'));
-const docs = () => read(join(root, 'docs/index.md'));
+const docs = () => read(join(root, 'docs/guide/index.md'));
 const docsDemo = () => read(join(root, 'docs/demo/basic.vue'));
 const docsMock = () => read(join(root, 'docs/demo/mock-data.ts'));
 

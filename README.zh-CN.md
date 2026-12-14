@@ -2,13 +2,13 @@
 
 [English](./README.md) | 中文
 
-[GitHub](https://github.com/DWmister/vue-er-chart) · [文档](https://dwmister.github.io/vue-er-chart/)
+[GitHub](https://github.com/DWmister/vue-er-chart) · [文档](https://dwmister.github.io/vue-er-chart/zh/guide/)
 
 一个基于 Vue 3 的字段级 ER 图组件。
 
 它使用 HTML 表格卡片展示数据库表，自动完成布局，并在基于 CSS transform 的无限画布上绘制字段级关系。默认只读；可以通过 `editable` 打开全屏编辑器，编辑表、字段和关系。
 
-![只读 ER 图](./assets/screenshots/read-only.zh.png)
+![只读 ER 图](./assets/screenshots/read-only.png)
 
 ## 特性
 
@@ -121,7 +121,7 @@ const data = ref<ErDiagramData>({ tables: [], relations: [] });
 - 删除表会级联删除关系；删除被引用字段会先确认，保存后移除相关关系。
 - `PK`/`FK` 是展示元数据，编辑关系不会自动改写这些标记。
 
-![编辑关系](./assets/screenshots/editing-relation.zh.png)
+![编辑关系](./assets/screenshots/editing-relation.png)
 
 ## 数据模型
 

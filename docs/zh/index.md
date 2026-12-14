@@ -1,132 +1,72 @@
 ---
+layout: home
 title: Vue ER Chart
+titleTemplate: false
+description: 面向 Vue 3 的字段级 ER 图组件，支持无限画布、只读全屏查看与全屏编辑。
+hero:
+  name: Vue ER Chart
+  text: 面向 Vue 3 的字段级 ER 图组件
+  tagline: 自动布局、无限画布与字段级关系；默认只读，内置全屏查看与全屏编辑器。
+features:
+  - icon: 🧭
+    title: 无限画布
+    details: 基于 CSS transform 的无限画布，支持缩放、平移、拖拽表格，并对较大图形做视口裁剪。
+  - icon: 🔗
+    title: 字段级关系
+    details: 直接连接具体字段而不是整张表；稳定的 ID 让表名或字段名重命名后关系依然有效。
+  - icon: 👀
+    title: 默认只读
+    details: 自动布局、PK/FK 徽标和描述开箱即用，右下角图标可进入专注的全屏查看模式。
+  - icon: ✏️
+    title: 全屏编辑
+    details: 开启编辑后，通过右侧面板新增、修改和删除表、字段与关系。
+  - icon: 🎨
+    title: 明暗主题
+    details: 组件内局部 CSS 变量同时支持明暗主题，线色、缩放范围和表格高度均可通过属性调整。
+  - icon: 📦
+    title: 零运行时依赖
+    details: 只依赖 Vue 3 与 TypeScript，提供 ESM/CJS 构建、类型声明和单一样式文件。
 ---
 
 <script setup>
-import DemoBasic from '../demo/basic.vue';
-import DemoEditable from '../demo/editable.vue';
+import { withBase } from 'vitepress';
 </script>
 
-# Vue ER Chart
+<div class="er-landing__showcase">
+  <h2>一眼读懂整张 Schema</h2>
+  <p>每张表都是可滚动的 HTML 卡片，每条关系都是字段级曲线。布局自动计算，画布始终可以自由缩放与平移。</p>
+  <img :src="withBase('/screenshots/read-only.png')" alt="Vue ER Chart 渲染包含十张表的电商 Schema" />
+</div>
 
-[English](/) | 中文
+## 快速开始
 
-一个基于 Vue 3 的字段级 ER 图组件。
+安装组件并引入样式：
 
-它使用 HTML 表格卡片展示数据库表，自动完成布局，并在基于 CSS transform 的无限画布上绘制字段级关系。默认只读；可以通过 `editable` 打开全屏编辑器，编辑表、字段和关系。
+```bash
+pnpm add vue-er-chart
+```
 
-- 默认只读：自动布局、缩放、平移和表格拖拽。
-- 只读全屏查看：右下角图标把图铺满视口，按 `Esc` 或点击同一图标退出。
-- 全屏编辑：表、字段、关系的新增、编辑和删除。
-- 跨库关系、不同库中的同名表、PK/FK 徽标和视口裁剪。
-
-## 基础用法
+把图数据交给 `ErChart`：
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
 import { ErChart, type ErDiagramData } from 'vue-er-chart';
 import 'vue-er-chart/style.css';
-import { createMockData } from './mock-data';
 
-// 在线演示使用 10 张表的电商/演出 mock 数据。
-const data = ref<ErDiagramData>(createMockData('zh'));
+const data = ref<ErDiagramData>({ tables: [], relations: [] });
 </script>
 
 <template>
-  <ErChart v-model:data="data" :height="480" />
+  <ErChart v-model:data="data" :height="520" />
 </template>
 ```
 
-<DemoBasic />
-
-## 编辑模式
-
-通过 `v-model:editable` 打开全屏编辑器。工具栏可以新增表、新增关系、重置布局或退出编辑；点击表格卡片或关系线打开右侧面板。
-
-```vue
-<ErChart v-model:data="data" v-model:editable="editing" :height="480" />
-```
-
-<DemoEditable />
-
-编辑规则：
-
-- 同库内表名唯一；不同库允许同名表。
-- 字段属于某张表，字段名在表内唯一。
-- 关系是字段级的，可以连接不同表上的任意字段。
-- 允许跨库关系；禁止同一张表自联。
-- 禁止重复关系、相同端点和悬空引用。
-- 删除表会级联删除关系；删除被引用字段会先确认，保存后移除相关关系。
-
-## 键盘与画布
-
-- 鼠标滚轮：以鼠标位置为中心缩放。
-- 拖拽空白：平移画布。
-- 拖拽表格卡片：调整表格位置。
-- 画布聚焦后：`+` / `-` 缩放，`0` 重置布局并居中。
-- 只读模式保留缩放/重置控制，但不显示新增/编辑入口。
-- 只读态右下角有全屏查看图标；进入全屏后按 `Esc` 或再次点击该图标退出。
-
-## 组件接口
-
-### 属性
-
-| 参数             | 类型               | 默认值                          | 说明                       |
-| ---------------- | ------------------ | ------------------------------- | -------------------------- |
-| `data`           | `ErDiagramData`    | `{ tables: [], relations: [] }` | 图数据。                   |
-| `editable`       | `boolean`          | `false`                         | 是否开启全屏编辑。         |
-| `width`          | `string \| number` | `'100%'`                        | 只读态宽度。               |
-| `height`         | `string \| number` | `'600px'`                       | 只读态高度。               |
-| `darkMode`       | `boolean`          | `false`                         | 使用暗色 CSS 变量。        |
-| `lineColor`      | `string`           | `'#3498db'`                     | 关系线、箭头和选中颜色。   |
-| `minScale`       | `number`           | `0.1`                           | 最小缩放。                 |
-| `maxScale`       | `number`           | `3`                             | 最大缩放。                 |
-| `zoomStep`       | `number`           | `0.1`                           | 滚轮/按钮/键盘缩放步长。   |
-| `maxTableHeight` | `number`           | `200`                           | 表格字段区最大可见高度。   |
-| `fitOnInit`      | `boolean`          | `true`                          | 首次有数据时自动适应视图。 |
-
-### 事件
-
-| 事件              | 参数              | 说明                                           |
-| ----------------- | ----------------- | ---------------------------------------------- |
-| `update:data`     | `ErDiagramData`   | 保存/删除提交后的完整数据。                    |
-| `update:editable` | `boolean`         | 退出编辑请求。                                 |
-| `change`          | `ErChangePayload` | `{ data, action, targetId }`，便于宿主持久化。 |
-
-### ErDiagramData
-
-| 参数        | 类型           | 默认值 | 说明             |
-| ----------- | -------------- | ------ | ---------------- |
-| `tables`    | `ErTable[]`    | `[]`   | 所有表。         |
-| `relations` | `ErRelation[]` | `[]`   | 所有字段级关系。 |
-
-### ErTable
-
-| 参数          | 类型        | 默认值      | 说明              |
-| ------------- | ----------- | ----------- | ----------------- |
-| `id`          | `string`    | `-`         | 全图唯一的表 ID。 |
-| `database`    | `string`    | `'default'` | 库名。            |
-| `name`        | `string`    | `-`         | 表名。            |
-| `description` | `string`    | `-`         | 表描述。          |
-| `fields`      | `ErField[]` | `[]`        | 字段列表。        |
-
-### ErField
-
-| 参数          | 类型      | 默认值  | 说明                |
-| ------------- | --------- | ------- | ------------------- |
-| `id`          | `string`  | `-`     | 全图唯一的字段 ID。 |
-| `name`        | `string`  | `-`     | 字段名。            |
-| `description` | `string`  | `-`     | 字段描述。          |
-| `isPrimary`   | `boolean` | `false` | 显示 PK 徽标。      |
-| `isForeign`   | `boolean` | `false` | 显示 FK 徽标。      |
-
-### ErRelation
-
-| 参数            | 类型     | 默认值 | 说明          |
-| --------------- | -------- | ------ | ------------- |
-| `id`            | `string` | `-`    | 关系 ID。     |
-| `sourceTableId` | `string` | `-`    | 源表 ID。     |
-| `sourceFieldId` | `string` | `-`    | 源字段 ID。   |
-| `targetTableId` | `string` | `-`    | 目标表 ID。   |
-| `targetFieldId` | `string` | `-`    | 目标字段 ID。 |
+<div class="er-landing__cta">
+  <h2>继续阅读完整指南</h2>
+  <p>属性、事件、数据模型与编辑规则——把组件接进项目所需的全部内容都在这里。</p>
+  <div class="er-landing__actions">
+    <a class="er-landing__button" :href="withBase('/zh/guide/')">阅读文档</a>
+    <a class="er-landing__button er-landing__button--ghost" href="https://github.com/DWmister/vue-er-chart">GitHub 加星</a>
+  </div>
+</div>
