@@ -58,13 +58,20 @@ describe('docs site overview page', () => {
     expect(read('docs/guide/index.md')).toContain('DemoBasic');
   });
 
-  it('wires docs and GitHub entries into the navbar', () => {
+  it('wires docs, GitHub and npm entries into the navbar', () => {
     const config = read('docs/.vitepress/config.mts');
 
     expect(config).toContain("link: '/guide/'");
     expect(config).toContain("link: '/zh/guide/'");
     expect(config).toContain("activeMatch: '/guide/'");
     expect(config).toContain('https://github.com/DWmister/vue-er-chart');
+    expect(config).toContain('https://www.npmjs.com/package/vue-er-chart');
+    expect(read('README.md')).toContain(
+      'https://www.npmjs.com/package/vue-er-chart',
+    );
+    expect(read('README.zh-CN.md')).toContain(
+      'https://www.npmjs.com/package/vue-er-chart',
+    );
   });
 
   it('ships the custom theme and landing styles', () => {

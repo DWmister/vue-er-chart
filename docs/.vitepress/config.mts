@@ -32,6 +32,10 @@ export default defineConfig({
             text: 'GitHub',
             link: 'https://github.com/DWmister/vue-er-chart',
           },
+          {
+            text: 'npm',
+            link: 'https://www.npmjs.com/package/vue-er-chart',
+          },
           { text: '中文', link: '/zh/' },
         ],
         sidebar: {
@@ -57,6 +61,10 @@ export default defineConfig({
           {
             text: 'GitHub',
             link: 'https://github.com/DWmister/vue-er-chart',
+          },
+          {
+            text: 'npm',
+            link: 'https://www.npmjs.com/package/vue-er-chart',
           },
           { text: 'English', link: '/' },
         ],
