@@ -1,6 +1,6 @@
 {
   "name": "vue-er-chart",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Vue 3 ER chart component for field-level entity relationship diagrams with an infinite canvas and fullscreen editing.",
   "type": "module",
   "main": "./dist/index.umd.cjs",
