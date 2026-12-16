@@ -51,19 +51,15 @@ onMounted(() => {
         <button
           ref="cancelRef"
           type="button"
-          class="er-confirm__button"
+          class="er-button"
           @click="emit('cancel')"
         >
           {{ props.cancelText }}
         </button>
         <button
           type="button"
-          class="er-confirm__button"
-          :class="
-            props.danger
-              ? 'er-confirm__button--danger'
-              : 'er-confirm__button--primary'
-          "
+          class="er-button"
+          :class="props.danger ? 'er-button--danger' : 'er-button--primary'"
           @click="emit('confirm')"
         >
           {{ props.confirmText }}
@@ -82,30 +78,33 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(15, 23, 42, 0.35);
+  background: var(--er-scrim);
+  backdrop-filter: blur(3px);
 }
 
 .er-confirm__dialog {
   width: min(360px, 100%);
   padding: 20px;
-  border: 1px solid var(--er-card-border);
-  border-radius: 10px;
+  border: 1px solid var(--er-panel-border);
+  border-radius: 14px;
   background: var(--er-panel-bg);
-  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.28);
+  box-shadow: var(--er-panel-shadow);
   color: var(--er-text);
 }
 
 .er-confirm__title {
   margin: 0 0 8px;
+  color: var(--er-text);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .er-confirm__message {
   margin: 0;
   color: var(--er-muted);
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.65;
   white-space: pre-wrap;
 }
 
@@ -114,45 +113,5 @@ onMounted(() => {
   justify-content: flex-end;
   margin-top: 20px;
   gap: 8px;
-}
-
-.er-confirm__button {
-  height: 30px;
-  padding: 0 14px;
-  border: 1px solid var(--er-card-border);
-  border-radius: 5px;
-  background: transparent;
-  color: var(--er-text);
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.er-confirm__button:hover {
-  background: var(--er-header-bg);
-}
-
-.er-confirm__button:focus-visible {
-  outline: 2px solid var(--er-line-color);
-  outline-offset: 1px;
-}
-
-.er-confirm__button--danger {
-  border-color: transparent;
-  background: var(--er-danger);
-  color: #ffffff;
-}
-
-.er-confirm__button--danger:hover {
-  background: #b42318;
-}
-
-.er-confirm__button--primary {
-  border-color: transparent;
-  background: var(--er-primary);
-  color: #ffffff;
-}
-
-.er-confirm__button--primary:hover {
-  background: #1d4ed8;
 }
 </style>

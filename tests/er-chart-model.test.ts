@@ -7,6 +7,8 @@ import {
   getConnectedFieldIds,
   getDatabases,
   getTableDisplayName,
+  getTableDisplayNameParts,
+  getTableRelationIds,
   normalizeData,
   serializeData,
   shouldShowDatabasePrefix,
@@ -111,6 +113,10 @@ describe('er chart model', () => {
     expect(getDatabases(data)).toEqual(['sales', 'crm', 'archive']);
     expect(shouldShowDatabasePrefix(data)).toBe(true);
     expect(getTableDisplayName(data.tables[2]!, true)).toBe('archive.user');
+    expect(getTableDisplayNameParts(data.tables[2]!, true)).toEqual({
+      databasePrefix: 'archive.',
+      name: 'user',
+    });
   });
 
   it('hides database prefix only for a single default database', () => {
@@ -121,6 +127,10 @@ describe('er chart model', () => {
 
     expect(shouldShowDatabasePrefix(data)).toBe(false);
     expect(getTableDisplayName(data.tables[0]!, false)).toBe('user');
+    expect(getTableDisplayNameParts(data.tables[0]!, false)).toEqual({
+      databasePrefix: undefined,
+      name: 'user',
+    });
   });
 
   it('drops dangling, duplicate and duplicate-id relations but keeps self relations', () => {
@@ -200,6 +210,9 @@ describe('er chart model', () => {
 
     expect(connected.t_order).toEqual(['f_order_user_id']);
     expect(connected.t_crm_user).toEqual(['f_crm_user_id']);
+    expect(getTableRelationIds(data, 't_order')).toEqual(['r_order_user']);
+    expect(getTableRelationIds(data, 't_crm_user')).toEqual(['r_order_user']);
+    expect(getTableRelationIds(data, 'unknown')).toEqual([]);
     expect(countTableRelations(data, 't_order')).toBe(1);
     expect(countFieldRelations(data, 't_order', 'f_order_user_id')).toBe(1);
     expect(countFieldRelations(data, 't_crm_user', 'f_crm_user_id')).toBe(1);

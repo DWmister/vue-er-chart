@@ -23,6 +23,8 @@ the default; opt in to a fullscreen editor for tables, fields and relationships.
 - Cross-database relations and same-name tables in different databases.
 - PK/FK badges, optional descriptions, composite flags.
 - Infinite canvas with viewport culling and a focused keyboard mode.
+- Hover a table or select a relation to focus its lines; field rows use subtle
+  separators and high-contrast PK/FK badges.
 - Local CSS variables for light/dark themes; SVG relation overlay without global marker IDs.
 
 ## Install
@@ -174,19 +176,19 @@ fallbacks, duplicate table/field IDs and dangling relations are removed.
 
 ## Props
 
-| Prop             | Type               | Default                         | Description                               |
-| ---------------- | ------------------ | ------------------------------- | ----------------------------------------- |
-| `data`           | `ErDiagramData`    | `{ tables: [], relations: [] }` | Diagram data.                             |
-| `editable`       | `boolean`          | `false`                         | Enable fullscreen editing.                |
-| `width`          | `string \| number` | `'100%'`                        | Read-only width.                          |
-| `height`         | `string \| number` | `'600px'`                       | Read-only height.                         |
-| `darkMode`       | `boolean`          | `false`                         | Use the dark CSS variables.               |
-| `lineColor`      | `string`           | `'#3498db'`                     | Relation line, arrow and selection color. |
-| `minScale`       | `number`           | `0.1`                           | Minimum zoom.                             |
-| `maxScale`       | `number`           | `3`                             | Maximum zoom.                             |
-| `zoomStep`       | `number`           | `0.1`                           | Wheel/button/keyboard zoom step.          |
-| `maxTableHeight` | `number`           | `200`                           | Maximum visible table body height.        |
-| `fitOnInit`      | `boolean`          | `true`                          | Fit content when data first appears.      |
+| Prop             | Type               | Default                          | Description                               |
+| ---------------- | ------------------ | -------------------------------- | ----------------------------------------- |
+| `data`           | `ErDiagramData`    | `{ tables: [], relations: [] }`  | Diagram data.                             |
+| `editable`       | `boolean`          | `false`                          | Enable fullscreen editing.                |
+| `width`          | `string \| number` | `'100%'`                         | Read-only width.                          |
+| `height`         | `string \| number` | `'600px'`                        | Read-only height.                         |
+| `darkMode`       | `boolean`          | `false`                          | Use the dark CSS variables.               |
+| `lineColor`      | `string`           | light `#2f6fed` / dark `#7aa8ff` | Relation line, arrow and selection color. |
+| `minScale`       | `number`           | `0.1`                            | Minimum zoom.                             |
+| `maxScale`       | `number`           | `3`                              | Maximum zoom.                             |
+| `zoomStep`       | `number`           | `0.1`                            | Wheel/button/keyboard zoom step.          |
+| `maxTableHeight` | `number`           | `220`                            | Maximum visible table body height.        |
+| `fitOnInit`      | `boolean`          | `true`                           | Fit content when data first appears.      |
 
 ## Events
 
@@ -236,7 +238,8 @@ pnpm docs:preview
 - No `foreignObject`, no external layout engine.
 - Relation arrows use polygons, not marker IDs; multiple instances do not share IDs.
 - Table positions are view state and are not written into `ErDiagramData`.
-- Scoped component styles use `.er-chart` / `.er-chart--dark` local variables.
+- Theme tokens are scoped to `.er-chart` / `.er-chart--dark`; override these
+  CSS variables to customise the light and dark themes.
 
 ## License
 

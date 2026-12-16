@@ -52,12 +52,14 @@ export function measureTables(
 
     const fieldWidths = table.fields.map((field) => {
       const badgeWidth =
-        (field.isPrimary ? 18 : 0) +
-        (field.isForeign ? 18 : 0) +
+        (field.isPrimary ? 21 : 0) +
+        (field.isForeign ? 21 : 0) +
         (field.isPrimary && field.isForeign ? 4 : 0);
       return (
         estimateTextWidth(field.name, 12) +
-        (field.description ? estimateTextWidth(field.description, 11) + 8 : 0) +
+        (field.description
+          ? estimateTextWidth(field.description, 10.5) + 8
+          : 0) +
         badgeWidth
       );
     });

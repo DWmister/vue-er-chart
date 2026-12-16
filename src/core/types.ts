@@ -62,10 +62,12 @@ export interface ErChartProps {
   /** 只读态容器高度。 */
   height?: string | number;
   darkMode?: boolean;
+  /** 关系线、箭头和选中颜色；未传时跟随明暗主题。 */
   lineColor?: string;
   minScale?: number;
   maxScale?: number;
   zoomStep?: number;
+  /** 表格卡片最大可见高度，默认 220。 */
   maxTableHeight?: number;
   fitOnInit?: boolean;
 }

@@ -1,10 +1,6 @@
 import { computed, reactive } from 'vue';
 import type { ErPoint, ErRect, ErTransform, ErViewport } from '../core/types';
-import {
-  ER_FIT_PADDING,
-  ER_GRID_MIN_SCALE,
-  ER_GRID_SIZE,
-} from '../core/defaults';
+import { ER_FIT_PADDING, ER_GRID_SIZE } from '../core/defaults';
 import { fitView, getWorldView } from '../core/relation-geometry';
 
 export interface ErCanvasOptions {
@@ -21,11 +17,9 @@ export function useErCanvas(options: ErCanvasOptions) {
   const scalePercent = computed(() => Math.round(transform.scale * 100));
 
   const gridStyle = computed<Record<string, string>>(() => {
-    const size = ER_GRID_SIZE * transform.scale;
     return {
-      backgroundSize: `${size}px ${size}px`,
+      backgroundSize: `${ER_GRID_SIZE}px ${ER_GRID_SIZE}px`,
       backgroundPosition: `${transform.x}px ${transform.y}px`,
-      opacity: transform.scale < ER_GRID_MIN_SCALE ? '0' : '1',
     };
   });
 

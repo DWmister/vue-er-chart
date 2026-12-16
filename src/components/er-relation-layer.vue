@@ -4,12 +4,12 @@ import type { ErRelationPath } from '../core/types';
 
 const props = defineProps<{
   paths: ErRelationPath[];
-  selectedRelationId: string | null;
-  lineColor: string;
+  activeRelationIds: string[];
 }>();
 
 const emit = defineEmits<{
   (e: 'select', relationId: string): void;
+  (e: 'hover', relationId: string | null): void;
 }>();
 
 const box = computed(() => {
@@ -48,6 +48,8 @@ const layerStyle = computed<Record<string, string>>(() => ({
   width: `${box.value.width}px`,
   height: `${box.value.height}px`,
 }));
+
+const activeIds = computed(() => new Set(props.activeRelationIds));
 </script>
 
 <template>
@@ -61,20 +63,21 @@ const layerStyle = computed<Record<string, string>>(() => ({
       v-for="path in props.paths"
       :key="path.id"
       class="er-relation"
-      :class="{ 'er-relation--selected': path.id === props.selectedRelationId }"
+      :class="{
+        'er-relation--active': activeIds.has(path.id),
+        'er-relation--dim': activeIds.size > 0 && !activeIds.has(path.id),
+      }"
     >
       <path
         class="er-relation__hit"
         :d="path.d"
         @pointerdown.stop
+        @pointerenter="emit('hover', path.id)"
+        @pointerleave="emit('hover', null)"
         @click.stop="emit('select', path.id)"
       />
       <path class="er-relation__line" :d="path.d" />
-      <polygon
-        class="er-relation__arrow"
-        :points="path.arrowPoints"
-        :fill="props.lineColor"
-      />
+      <polygon class="er-relation__arrow" :points="path.arrowPoints" />
     </g>
   </svg>
 </template>
@@ -82,6 +85,7 @@ const layerStyle = computed<Record<string, string>>(() => ({
 <style scoped>
 .er-relation-layer {
   position: absolute;
+  z-index: 0;
   overflow: visible;
   pointer-events: none;
 }
@@ -89,7 +93,7 @@ const layerStyle = computed<Record<string, string>>(() => ({
 .er-relation__hit {
   fill: none;
   stroke: transparent;
-  stroke-width: 16;
+  stroke-width: 18;
   vector-effect: non-scaling-stroke;
   pointer-events: stroke;
   cursor: pointer;
@@ -97,33 +101,44 @@ const layerStyle = computed<Record<string, string>>(() => ({
 
 .er-relation__line {
   fill: none;
-  stroke: var(--er-line-color);
-  stroke-width: 2;
-  stroke-dasharray: 8 5;
-  vector-effect: non-scaling-stroke;
+  stroke: var(--er-rel-line);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+  opacity: 0.94;
   pointer-events: none;
-  animation: er-relation-flow 1s linear infinite;
+  transition:
+    opacity 160ms ease,
+    stroke 160ms ease,
+    stroke-width 160ms ease;
 }
 
 .er-relation__arrow {
+  fill: var(--er-rel-line);
+  opacity: 0.94;
   pointer-events: none;
+  transition:
+    opacity 160ms ease,
+    fill 160ms ease;
 }
 
-.er-relation--selected .er-relation__line {
-  stroke-width: 3;
+.er-relation--dim .er-relation__line {
+  opacity: 0.16;
+}
+
+.er-relation--dim .er-relation__arrow {
+  opacity: 0.16;
+}
+
+.er-relation--active .er-relation__line {
+  stroke: var(--er-line-color);
+  stroke-width: 2.2;
   stroke-dasharray: none;
-  animation: none;
+  opacity: 1;
 }
 
-@keyframes er-relation-flow {
-  to {
-    stroke-dashoffset: -13;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .er-relation__line {
-    animation: none;
-  }
+.er-relation--active .er-relation__arrow {
+  fill: var(--er-line-color);
+  opacity: 1;
 }
 </style>

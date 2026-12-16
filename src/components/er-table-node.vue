@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import type { ErPosition, ErTable, ErTableMetrics } from '../core/types';
-import { getTableDisplayName } from '../core/model';
+import { getTableDisplayName, getTableDisplayNameParts } from '../core/model';
+import ErIcon from './er-icon.vue';
 
 const props = defineProps<{
   table: ErTable;
@@ -25,6 +26,10 @@ const bodyRef = ref<HTMLElement | null>(null);
 
 const displayName = computed(() =>
   getTableDisplayName(props.table, props.showDatabasePrefix),
+);
+
+const nameParts = computed(() =>
+  getTableDisplayNameParts(props.table, props.showDatabasePrefix),
 );
 
 const tableStyle = computed<Record<string, string>>(() => ({
@@ -86,7 +91,7 @@ onMounted(() => {
     :class="{ 'er-table--selected': props.selected }"
     :style="tableStyle"
     :data-table-id="props.table.id"
-    :role="'group'"
+    role="group"
     :tabindex="props.editable ? 0 : undefined"
     :aria-label="ariaLabel"
     @pointerdown.stop
@@ -99,9 +104,12 @@ onMounted(() => {
       @pointerdown.stop="emit('drag-start', $event)"
     >
       <div class="er-table__title">
-        <span class="er-table__name" :title="displayName">{{
-          displayName
-        }}</span>
+        <span class="er-table__name" :title="displayName">
+          <span v-if="nameParts.databasePrefix" class="er-table__db">
+            {{ nameParts.databasePrefix }}
+          </span>
+          <span class="er-table__name-main">{{ nameParts.name }}</span>
+        </span>
         <span
           v-if="props.table.description"
           class="er-table__description"
@@ -119,7 +127,7 @@ onMounted(() => {
         @pointerdown.stop
         @click.stop="emit('edit')"
       >
-        编辑
+        <ErIcon name="pencil" />
       </button>
     </div>
 
@@ -178,36 +186,51 @@ onMounted(() => {
 <style scoped>
 .er-table {
   position: absolute;
-  left: 0;
   top: 0;
+  left: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   overflow: hidden;
   border: 1px solid var(--er-card-border);
-  border-radius: 8px;
+  border-radius: 11px;
   background: var(--er-card-bg);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--er-card-shadow);
   color: var(--er-text);
   user-select: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.er-table:hover {
+  border-color: var(--er-card-border-hover);
+  box-shadow: var(--er-card-shadow-hover);
 }
 
 .er-table--selected {
   border-color: var(--er-line-color);
-  outline: 2px solid var(--er-line-color);
-  outline-offset: 1px;
-  box-shadow: 0 6px 16px rgba(52, 152, 219, 0.2);
+  box-shadow:
+    0 0 0 2px var(--er-selection-ring),
+    var(--er-card-shadow-selected);
+}
+
+.er-table:focus-visible {
+  outline: 2px solid var(--er-focus);
+  outline-offset: 2px;
 }
 
 .er-table__header {
   display: flex;
-  flex: 0 0 44px;
+  flex: 0 0 48px;
+  height: 48px;
   align-items: center;
-  height: 44px;
-  padding: 0 8px 0 12px;
-  border-bottom: 1px solid var(--er-card-border);
-  background: var(--er-header-bg);
   gap: 8px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--er-header-border);
+  background: var(--er-header-bg);
   cursor: move;
 }
 
@@ -216,37 +239,31 @@ onMounted(() => {
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  gap: 1px;
-  line-height: 1.25;
-}
-
-.er-table__edit {
-  flex: 0 0 auto;
-  height: 24px;
-  padding: 0 8px;
-  border: 1px solid var(--er-card-border);
-  border-radius: 4px;
-  background: var(--er-card-bg);
-  color: var(--er-muted);
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.er-table__edit:hover {
-  border-color: var(--er-line-color);
-  color: var(--er-line-color);
-}
-
-.er-table__edit:focus-visible {
-  outline: 2px solid var(--er-line-color);
-  outline-offset: 1px;
+  justify-content: center;
+  gap: 2px;
 }
 
 .er-table__name {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
   overflow: hidden;
   color: var(--er-text);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.er-table__db {
+  flex: 0 0 auto;
+  color: var(--er-muted);
+  font-weight: 500;
+}
+
+.er-table__name-main {
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -255,14 +272,59 @@ onMounted(() => {
   overflow: hidden;
   color: var(--er-muted);
   font-size: 11px;
+  line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.er-table__edit {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--er-muted);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.er-table:hover .er-table__edit,
+.er-table--selected .er-table__edit,
+.er-table:focus-within .er-table__edit {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.er-table__edit:hover {
+  border-color: var(--er-panel-border);
+  background: var(--er-card-bg);
+  color: var(--er-line-color);
+}
+
+.er-table__edit:focus-visible {
+  outline: 2px solid var(--er-focus);
+  outline-offset: 1px;
+}
+
+.er-table__edit svg {
+  width: 14px;
+  height: 14px;
 }
 
 .er-table__body {
   flex: 1;
   min-height: 0;
-  padding: 8px 12px;
+  padding: 8px;
   overflow-y: hidden;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -270,6 +332,7 @@ onMounted(() => {
 
 .er-table__body--scrollable {
   overflow-y: auto;
+  scrollbar-color: var(--er-card-border) transparent;
   scrollbar-width: thin;
 }
 
@@ -290,21 +353,63 @@ onMounted(() => {
 }
 
 .er-table__field {
+  position: relative;
   display: flex;
+  height: 30px;
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  height: 28px;
-  padding: 0 6px;
-  border-radius: 4px;
-  color: var(--er-muted);
-  font-size: 11.5px;
   gap: 8px;
+  padding: 0 8px;
+  color: var(--er-muted);
+  font-size: 12px;
+  transition: color 140ms ease;
 }
 
-.er-table__field--connected {
+.er-table__field::before {
+  position: absolute;
+  inset: 1px 0;
+  z-index: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  content: '';
+  pointer-events: none;
+  transition:
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.er-table__field + .er-table__field::after {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  left: 8px;
+  z-index: 2;
+  height: 1px;
+  background: var(--er-row-divider);
+  content: '';
+  pointer-events: none;
+}
+
+.er-table__field > * {
+  position: relative;
+  z-index: 1;
+}
+
+.er-table__field:hover::before {
+  background: var(--er-surface-2);
+}
+
+.er-table__field--connected::before {
   background: var(--er-connected-bg);
-  box-shadow: inset 2px 0 var(--er-line-color);
+  box-shadow: inset 2px 0 0 var(--er-line-color);
+}
+
+.er-table__field--connected:hover::before {
+  background: var(--er-connected-bg-strong);
+}
+
+.er-table__field--connected .er-table__field-name {
   color: var(--er-text);
   font-weight: 600;
 }
@@ -313,13 +418,17 @@ onMounted(() => {
   display: flex;
   min-width: 0;
   align-items: baseline;
-  gap: 6px;
+  gap: 7px;
 }
 
 .er-table__field-name {
   overflow: hidden;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11.5px;
+  color: var(--er-text-2);
+  font-family: var(--er-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -328,7 +437,7 @@ onMounted(() => {
   overflow: hidden;
   color: var(--er-muted);
   font-size: 10.5px;
-  font-weight: 400;
+  line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -340,22 +449,27 @@ onMounted(() => {
 }
 
 .er-table__badge {
-  height: 14px;
-  padding: 0 4px;
-  border-radius: 3px;
+  display: inline-flex;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-family: var(--er-font-mono);
   font-size: 9px;
-  font-weight: 700;
-  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 
 .er-table__badge--pk {
-  background: #d97706;
-  color: #fff7ed;
+  background: var(--er-pk-bg);
+  color: var(--er-pk-ink);
 }
 
 .er-table__badge--fk {
-  background: #0f766e;
-  color: #ecfeff;
+  background: var(--er-fk-bg);
+  color: var(--er-fk-ink);
 }
 
 .er-table__empty {

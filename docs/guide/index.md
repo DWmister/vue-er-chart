@@ -18,6 +18,8 @@ table cards, a CSS-transform infinite canvas and an SVG relation layer.
 - `editable`: fullscreen table, field and relationship editing.
 - Cross-database relations, same-name tables in different databases and
   viewport culling for larger diagrams.
+- Hovering a table or selecting a relation focuses its lines; field rows use
+  subtle separators and high-contrast PK/FK badges.
 
 ## Basic usage
 
@@ -75,19 +77,19 @@ Editing rules:
 
 ### Props
 
-| Parameter      | Type               | Default                         | Description                               |
-| -------------- | ------------------ | ------------------------------- | ----------------------------------------- |
-| data           | `ErDiagramData`    | `{ tables: [], relations: [] }` | Diagram data.                             |
-| editable       | `boolean`          | `false`                         | Enable fullscreen editing.                |
-| width          | `string \| number` | `'100%'`                        | Read-only width.                          |
-| height         | `string \| number` | `'600px'`                       | Read-only height.                         |
-| darkMode       | `boolean`          | `false`                         | Use dark CSS variables.                   |
-| lineColor      | `string`           | `'#3498db'`                     | Relation line, arrow and selection color. |
-| minScale       | `number`           | `0.1`                           | Minimum zoom.                             |
-| maxScale       | `number`           | `3`                             | Maximum zoom.                             |
-| zoomStep       | `number`           | `0.1`                           | Wheel/button/keyboard zoom step.          |
-| maxTableHeight | `number`           | `200`                           | Maximum visible table body height.        |
-| fitOnInit      | `boolean`          | `true`                          | Fit content when data first appears.      |
+| Parameter      | Type               | Default                          | Description                               |
+| -------------- | ------------------ | -------------------------------- | ----------------------------------------- |
+| data           | `ErDiagramData`    | `{ tables: [], relations: [] }`  | Diagram data.                             |
+| editable       | `boolean`          | `false`                          | Enable fullscreen editing.                |
+| width          | `string \| number` | `'100%'`                         | Read-only width.                          |
+| height         | `string \| number` | `'600px'`                        | Read-only height.                         |
+| darkMode       | `boolean`          | `false`                          | Use dark CSS variables.                   |
+| lineColor      | `string`           | light `#2f6fed` / dark `#7aa8ff` | Relation line, arrow and selection color. |
+| minScale       | `number`           | `0.1`                            | Minimum zoom.                             |
+| maxScale       | `number`           | `3`                              | Maximum zoom.                             |
+| zoomStep       | `number`           | `0.1`                            | Wheel/button/keyboard zoom step.          |
+| maxTableHeight | `number`           | `220`                            | Maximum visible table body height.        |
+| fitOnInit      | `boolean`          | `true`                           | Fit content when data first appears.      |
 
 ### Events
 

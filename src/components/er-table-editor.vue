@@ -6,6 +6,7 @@ import type {
   ErTableEditorMode,
 } from '../core/types';
 import type { ErValidationErrors, TableDraft } from '../core/validation';
+import ErIcon from './er-icon.vue';
 import ErTableMetaForm from './er-table-meta-form.vue';
 
 defineOptions({ name: 'ErTableEditor' });
@@ -83,10 +84,11 @@ onMounted(() => {
           </div>
           <button
             type="button"
-            class="er-form-button er-form-button--ghost"
+            class="er-button er-button--soft er-button--sm"
             @click="emit('add-field')"
           >
-            + 添加字段
+            <ErIcon name="plus" />
+            <span>添加字段</span>
           </button>
         </div>
 
@@ -105,7 +107,7 @@ onMounted(() => {
                 <span class="er-field-control__label">字段名</span>
                 <input
                   :ref="index === 0 ? setFirstInput : undefined"
-                  class="er-field-control__input"
+                  class="er-input er-input--sm"
                   :value="field.name"
                   :aria-invalid="
                     Boolean(props.errors[`field.${field.id}.name`])
@@ -123,7 +125,7 @@ onMounted(() => {
               <label class="er-field-control">
                 <span class="er-field-control__label">描述</span>
                 <input
-                  class="er-field-control__input"
+                  class="er-input er-input--sm"
                   :value="field.description"
                   @input="onDescriptionInput(field.id, $event)"
                 />
@@ -149,7 +151,7 @@ onMounted(() => {
               </label>
               <button
                 type="button"
-                class="er-form-button er-form-button--danger-text"
+                class="er-button er-button--danger-text"
                 :disabled="props.draft.fields.length <= 1"
                 :title="
                   props.draft.fields.length <= 1
@@ -170,18 +172,16 @@ onMounted(() => {
       <button
         v-if="props.mode === 'edit'"
         type="button"
-        class="er-form-button er-form-button--danger-text"
+        class="er-button er-button--danger-text"
         @click="emit('delete-table')"
       >
         删除表
       </button>
       <div class="er-table-editor__footer-actions">
-        <button type="button" class="er-form-button" @click="emit('cancel')">
+        <button type="button" class="er-button" @click="emit('cancel')">
           取消
         </button>
-        <button type="submit" class="er-form-button er-form-button--primary">
-          保存
-        </button>
+        <button type="submit" class="er-button er-button--primary">保存</button>
       </div>
     </footer>
   </form>
@@ -198,8 +198,10 @@ onMounted(() => {
 .er-table-editor__body {
   flex: 1;
   min-height: 0;
-  padding: 16px;
+  padding: 18px;
   overflow-y: auto;
+  scrollbar-color: var(--er-panel-border) transparent;
+  scrollbar-width: thin;
 }
 
 .er-table-editor__footer {
@@ -207,10 +209,10 @@ onMounted(() => {
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  border-top: 1px solid var(--er-card-border);
-  background: var(--er-panel-bg);
   gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--er-panel-border);
+  background: var(--er-panel-bg);
 }
 
 .er-table-editor__footer-actions {
@@ -219,14 +221,10 @@ onMounted(() => {
   gap: 8px;
 }
 
-.er-table-editor__footer > .er-form-button--danger-text {
-  margin-left: 0;
-}
-
 .er-form-section + .er-form-section {
   margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--er-card-border);
+  padding-top: 18px;
+  border-top: 1px solid var(--er-panel-border);
 }
 
 .er-form-section__head {
@@ -236,32 +234,40 @@ onMounted(() => {
   gap: 12px;
 }
 
+.er-form-section__head .er-button {
+  flex: 0 0 auto;
+}
+
 .er-form-section__title {
-  margin-bottom: 8px;
+  margin-bottom: 2px;
   color: var(--er-text);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
 }
 
 .er-form-hint {
   margin: 0;
   color: var(--er-muted);
-  font-size: 11px;
-  line-height: 1.5;
+  font-size: 10.5px;
+  line-height: 1.55;
 }
 
 .er-field-list {
   display: flex;
   flex-direction: column;
-  margin-top: 12px;
   gap: 10px;
+  margin-top: 12px;
 }
 
 .er-field-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
   padding: 10px;
-  border: 1px solid var(--er-card-border);
-  border-radius: 7px;
-  background: var(--er-header-bg);
+  border: 1px solid var(--er-panel-border);
+  border-radius: 10px;
+  background: var(--er-surface-2);
 }
 
 .er-field-editor__row {
@@ -272,101 +278,74 @@ onMounted(() => {
 
 .er-field-editor__footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  margin-top: 8px;
-  gap: 12px;
+  gap: 8px 11px;
+}
+
+.er-field-editor__footer .er-button--danger-text {
+  margin-left: auto;
 }
 
 .er-field-control {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .er-field-control__label {
   color: var(--er-muted);
-  font-size: 10px;
-}
-
-.er-field-control__input {
-  box-sizing: border-box;
-  width: 100%;
-  height: 30px;
-  padding: 0 8px;
-  border: 1px solid var(--er-card-border);
-  border-radius: 5px;
-  background: var(--er-input-bg);
-  color: var(--er-text);
-  font-size: 12px;
-}
-
-.er-field-control__input:focus {
-  border-color: var(--er-line-color);
-  outline: 1px solid var(--er-line-color);
-}
-
-.er-field-control__input[aria-invalid='true'] {
-  border-color: var(--er-danger);
+  font-size: 10.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
 }
 
 .er-flag {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   color: var(--er-muted);
-  font-size: 11px;
+  font-size: 10.5px;
+  line-height: 1.2;
   user-select: none;
-  gap: 4px;
-}
-
-.er-flag input {
-  margin: 0;
-}
-
-.er-form-button {
-  height: 30px;
-  padding: 0 12px;
-  border: 1px solid var(--er-card-border);
-  border-radius: 5px;
-  background: transparent;
-  color: var(--er-text);
-  font-size: 12px;
   cursor: pointer;
 }
 
-.er-form-button:hover:not(:disabled) {
-  background: var(--er-header-bg);
+.er-flag input {
+  position: relative;
+  display: inline-grid;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  place-content: center;
+  border: 1px solid var(--er-card-border-hover);
+  border-radius: 4px;
+  background: var(--er-input-bg);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
 }
 
-.er-form-button:focus-visible {
-  outline: 2px solid var(--er-line-color);
-  outline-offset: 1px;
-}
-
-.er-form-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-
-.er-form-button--primary {
-  border-color: transparent;
+.er-flag input:checked {
+  border-color: var(--er-primary);
   background: var(--er-primary);
-  color: #ffffff;
 }
 
-.er-form-button--primary:hover:not(:disabled) {
-  background: #1d4ed8;
+.er-flag input:checked::after {
+  width: 4px;
+  height: 8px;
+  border: solid var(--er-on-primary);
+  border-width: 0 1.5px 1.5px 0;
+  content: '';
+  transform: rotate(45deg) translate(-0.5px, -0.5px);
 }
 
-.er-form-button--ghost {
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
-.er-form-button--danger-text {
-  margin-left: auto;
-  border-color: transparent;
-  color: var(--er-danger);
+.er-flag input:focus-visible {
+  outline: 2px solid var(--er-focus);
+  outline-offset: 2px;
 }
 
 .er-form-error {

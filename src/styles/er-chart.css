@@ -1,0 +1,328 @@
+/* Global theme tokens for the ER chart. Selectors are rooted at .er-chart. */
+
+.er-chart {
+  --er-font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --er-font-mono:
+    ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas,
+    'Liberation Mono', monospace;
+  --er-canvas-bg: #f3f6fb;
+  --er-grid-dot: #d3dcea;
+  --er-card-bg: #ffffff;
+  --er-card-border: #e0e7f1;
+  --er-card-border-hover: #c4d1e3;
+  --er-header-bg: #f8fafd;
+  --er-header-border: #e8eef6;
+  --er-row-divider: #e9eef6;
+  --er-text: #0f1b2d;
+  --er-text-2: #334155;
+  --er-muted: #5f6f85;
+  --er-line-color: #2f6fed;
+  --er-rel-line: #5a82cb;
+  --er-rel-line: color-mix(in srgb, var(--er-line-color) 65%, #94a3b8);
+  --er-connected-bg: rgba(47, 111, 237, 0.09);
+  --er-connected-bg: color-mix(in srgb, var(--er-line-color) 9%, transparent);
+  --er-connected-bg-strong: rgba(47, 111, 237, 0.15);
+  --er-connected-bg-strong: color-mix(
+    in srgb,
+    var(--er-line-color) 15%,
+    transparent
+  );
+  --er-selection-ring: rgba(47, 111, 237, 0.18);
+  --er-selection-ring: color-mix(
+    in srgb,
+    var(--er-line-color) 18%,
+    transparent
+  );
+  --er-pk-bg: #fef3c7;
+  --er-pk-ink: #92400e;
+  --er-fk-bg: #ccfbf1;
+  --er-fk-ink: #0f766e;
+  --er-panel-bg: #ffffff;
+  --er-panel-border: #dde6f1;
+  --er-input-bg: #ffffff;
+  --er-surface-2: #f4f7fb;
+  --er-primary: #2f6fed;
+  --er-primary-strong: #1f58c9;
+  --er-primary-soft: #eaf1ff;
+  --er-primary-soft-strong: #dfe9ff;
+  --er-on-primary: #ffffff;
+  --er-danger: #d92d20;
+  --er-danger-strong: #b42318;
+  --er-on-danger: #ffffff;
+  --er-focus: #2f6fed;
+  --er-focus-ring: rgba(47, 111, 237, 0.18);
+  --er-scrim: rgba(15, 23, 42, 0.35);
+  --er-card-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 16px -8px rgba(15, 23, 42, 0.12);
+  --er-card-shadow-hover:
+    0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 24px -12px rgba(15, 23, 42, 0.18);
+  --er-card-shadow-selected:
+    0 1px 2px rgba(15, 23, 42, 0.05), 0 14px 32px -14px rgba(31, 88, 201, 0.35);
+  --er-float-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px -12px rgba(15, 23, 42, 0.22);
+  --er-panel-shadow:
+    0 28px 64px -24px rgba(15, 23, 42, 0.35), 0 2px 8px rgba(15, 23, 42, 0.06);
+  --er-panel-width: min(388px, calc(100% - 32px));
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--er-canvas-bg);
+  color: var(--er-text);
+  color-scheme: light;
+  font-family: var(--er-font-sans);
+  font-size: 12px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.er-chart--dark {
+  --er-canvas-bg: #0b1220;
+  --er-grid-dot: #1c2940;
+  --er-card-bg: #111a29;
+  --er-card-border: #22314a;
+  --er-card-border-hover: #365079;
+  --er-header-bg: #131e30;
+  --er-header-border: #1f2d45;
+  --er-row-divider: #1d2b40;
+  --er-text: #e8eef7;
+  --er-text-2: #c6d3e4;
+  --er-muted: #93a4ba;
+  --er-line-color: #7aa8ff;
+  --er-rel-line: #6486c2;
+  --er-rel-line: color-mix(in srgb, var(--er-line-color) 65%, #334155);
+  --er-connected-bg: rgba(122, 168, 255, 0.14);
+  --er-connected-bg: color-mix(in srgb, var(--er-line-color) 14%, transparent);
+  --er-connected-bg-strong: rgba(122, 168, 255, 0.2);
+  --er-connected-bg-strong: color-mix(
+    in srgb,
+    var(--er-line-color) 20%,
+    transparent
+  );
+  --er-selection-ring: rgba(122, 168, 255, 0.24);
+  --er-selection-ring: color-mix(
+    in srgb,
+    var(--er-line-color) 24%,
+    transparent
+  );
+  --er-pk-bg: rgba(251, 191, 36, 0.14);
+  --er-pk-ink: #fcd34d;
+  --er-fk-bg: rgba(45, 212, 191, 0.14);
+  --er-fk-ink: #5eead4;
+  --er-panel-bg: #101a2b;
+  --er-panel-border: #24344d;
+  --er-input-bg: #0d1726;
+  --er-surface-2: #152133;
+  --er-primary: #7aa8ff;
+  --er-primary-strong: #9bbdff;
+  --er-primary-soft: rgba(122, 168, 255, 0.12);
+  --er-primary-soft-strong: rgba(122, 168, 255, 0.18);
+  --er-on-primary: #08101f;
+  --er-danger: #ff7b72;
+  --er-danger-strong: #ff9b94;
+  --er-on-danger: #1b0503;
+  --er-focus: #9bbdff;
+  --er-focus-ring: rgba(122, 168, 255, 0.24);
+  --er-scrim: rgba(2, 6, 14, 0.62);
+  --er-card-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 18px -10px rgba(0, 0, 0, 0.65);
+  --er-card-shadow-hover:
+    0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 28px -14px rgba(0, 0, 0, 0.7);
+  --er-card-shadow-selected:
+    0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 34px -14px rgba(0, 0, 0, 0.75);
+  --er-float-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4), 0 20px 44px -18px rgba(0, 0, 0, 0.8);
+  --er-panel-shadow:
+    0 32px 72px -24px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
+}
+
+.er-chart button,
+.er-chart input,
+.er-chart select,
+.er-chart textarea {
+  font-family: inherit;
+}
+
+.er-chart .er-button {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--er-panel-border);
+  border-radius: 8px;
+  background: var(--er-panel-bg);
+  color: var(--er-text-2);
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.er-chart .er-button svg {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+}
+
+.er-chart .er-button:hover:not(:disabled) {
+  background: var(--er-surface-2);
+}
+
+.er-chart .er-button:focus-visible {
+  outline: 2px solid var(--er-focus);
+  outline-offset: 1px;
+}
+
+.er-chart .er-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.er-chart .er-button--primary {
+  border-color: transparent;
+  background: var(--er-primary);
+  box-shadow: 0 1px 2px rgba(20, 60, 140, 0.22);
+  color: var(--er-on-primary);
+}
+
+.er-chart .er-button--primary:hover:not(:disabled) {
+  background: var(--er-primary-strong);
+}
+
+.er-chart .er-button--soft {
+  border-color: transparent;
+  background: var(--er-primary-soft);
+  color: var(--er-primary-strong);
+}
+
+.er-chart .er-button--soft:hover:not(:disabled) {
+  background: var(--er-primary-soft-strong);
+}
+
+.er-chart .er-button--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--er-muted);
+}
+
+.er-chart .er-button--quiet:hover:not(:disabled) {
+  background: var(--er-surface-2);
+  color: var(--er-text);
+}
+
+.er-chart .er-button--danger {
+  border-color: transparent;
+  background: var(--er-danger);
+  color: var(--er-on-danger);
+}
+
+.er-chart .er-button--danger:hover:not(:disabled) {
+  background: var(--er-danger-strong);
+}
+
+.er-chart .er-button--danger-text {
+  padding: 0 2px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--er-danger);
+}
+
+.er-chart .er-button--danger-text:hover:not(:disabled) {
+  background: transparent;
+  color: var(--er-danger-strong);
+}
+
+.er-chart .er-button--icon {
+  width: 32px;
+  padding: 0;
+  color: var(--er-muted);
+}
+
+.er-chart .er-button--sm {
+  height: 28px;
+  gap: 5px;
+  padding: 0 8px;
+  font-size: 10.5px;
+}
+
+.er-chart .er-button--sm svg {
+  width: 13px;
+  height: 13px;
+}
+
+.er-chart .er-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--er-panel-border);
+  border-radius: 8px;
+  background: var(--er-input-bg);
+  color: var(--er-text);
+  font-size: 12px;
+  line-height: 1.3;
+  outline: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.er-chart .er-input:hover {
+  border-color: var(--er-card-border-hover);
+}
+
+.er-chart .er-input:focus {
+  border-color: var(--er-primary);
+  box-shadow: 0 0 0 3px var(--er-focus-ring);
+}
+
+.er-chart .er-input[aria-invalid='true'] {
+  border-color: var(--er-danger);
+}
+
+.er-chart .er-input--sm {
+  height: 32px;
+  padding: 0 9px;
+}
+
+.er-chart .er-input--textarea {
+  height: auto;
+  min-height: 64px;
+  padding: 8px 10px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.er-chart:focus {
+  outline: none;
+}
+
+.er-chart:focus-visible {
+  outline: 2px solid var(--er-focus);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .er-chart *,
+  .er-chart *::before,
+  .er-chart *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}

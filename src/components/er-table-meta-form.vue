@@ -37,7 +37,7 @@ function onDescriptionInput(event: Event) {
     <label class="er-form-field">
       <span class="er-form-field__label">库名</span>
       <input
-        class="er-form-field__input"
+        class="er-input"
         type="text"
         placeholder="请输入库名"
         :value="props.draft.database"
@@ -52,7 +52,7 @@ function onDescriptionInput(event: Event) {
     <label class="er-form-field">
       <span class="er-form-field__label">表名</span>
       <input
-        class="er-form-field__input"
+        class="er-input"
         type="text"
         :value="props.draft.name"
         :aria-invalid="Boolean(props.errors.name)"
@@ -66,7 +66,7 @@ function onDescriptionInput(event: Event) {
     <label class="er-form-field">
       <span class="er-form-field__label">描述</span>
       <textarea
-        class="er-form-field__input er-form-field__textarea"
+        class="er-input er-input--textarea"
         :value="props.draft.description"
         rows="2"
         @input="onDescriptionInput"
@@ -85,58 +85,32 @@ function onDescriptionInput(event: Event) {
 
 <style scoped>
 .er-form-section__title {
-  margin-bottom: 8px;
+  margin-bottom: 2px;
   color: var(--er-text);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
 }
 
 .er-form-field {
   display: flex;
   flex-direction: column;
-  margin-top: 8px;
-  gap: 4px;
+  gap: 6px;
+  margin-top: 12px;
 }
 
 .er-form-field__label {
   color: var(--er-muted);
-  font-size: 10px;
-}
-
-.er-form-field__input {
-  box-sizing: border-box;
-  width: 100%;
-  height: 30px;
-  padding: 0 8px;
-  border: 1px solid var(--er-card-border);
-  border-radius: 5px;
-  background: var(--er-input-bg);
-  color: var(--er-text);
-  font-size: 12px;
-}
-
-.er-form-field__input:focus {
-  border-color: var(--er-line-color);
-  outline: 1px solid var(--er-line-color);
-}
-
-.er-form-field__input[aria-invalid='true'] {
-  border-color: var(--er-danger);
-}
-
-.er-form-field__textarea {
-  height: auto;
-  min-height: 56px;
-  padding: 6px 8px;
-  resize: vertical;
-  line-height: 1.5;
+  font-size: 10.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
 }
 
 .er-form-hint {
   margin: 8px 0 0;
   color: var(--er-muted);
-  font-size: 11px;
-  line-height: 1.5;
+  font-size: 10.5px;
+  line-height: 1.55;
 }
 
 .er-form-error {

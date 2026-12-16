@@ -20,6 +20,7 @@
 - 支持跨库关系，以及不同库中的同名表。
 - PK/FK 徽标、描述、复合标记。
 - 无限画布、视口裁剪和画布键盘操作。
+- 悬停表或选中关系时聚焦相关关系线；字段行使用细分隔线和高对比度 PK/FK 徽标。
 - 组件内局部 CSS 变量支持明暗主题；SVG 关系层不依赖全局 marker ID。
 
 ## 安装
@@ -108,7 +109,7 @@ const data = ref<ErDiagramData>({ tables: [], relations: [] });
 - 通过工具栏或空状态按钮新增表；
 - 双击表格或点击表头“编辑”打开表面板；
 - 点击关系线编辑或删除关系；
-- `+ 新增表` / `+ 新增关系` 创建对象；`退出编辑` 触发
+- `新增表` / `新增关系` 创建对象；`退出编辑` 触发
   `update:editable(false)`。
 
 ### 编辑规则
@@ -167,11 +168,11 @@ interface ErDiagramData {
 | `width`          | `string \| number` | `'100%'`                        | 只读态宽度。               |
 | `height`         | `string \| number` | `'600px'`                       | 只读态高度。               |
 | `darkMode`       | `boolean`          | `false`                         | 使用暗色 CSS 变量。        |
-| `lineColor`      | `string`           | `'#3498db'`                     | 关系线、箭头和选中颜色。   |
+| `lineColor`      | `string`           | 浅色 `#2f6fed` / 深色 `#7aa8ff` | 关系线、箭头和选中颜色。   |
 | `minScale`       | `number`           | `0.1`                           | 最小缩放。                 |
 | `maxScale`       | `number`           | `3`                             | 最大缩放。                 |
 | `zoomStep`       | `number`           | `0.1`                           | 滚轮/按钮/键盘缩放步长。   |
-| `maxTableHeight` | `number`           | `200`                           | 表格字段区最大可见高度。   |
+| `maxTableHeight` | `number`           | `220`                           | 表格字段区最大可见高度。   |
 | `fitOnInit`      | `boolean`          | `true`                          | 首次有数据时自动适应视图。 |
 
 ## 组件事件
@@ -220,7 +221,7 @@ pnpm docs:preview
 - 不使用 `foreignObject`，不依赖外部布局引擎。
 - 关系箭头使用 polygon，不使用 marker ID；多实例不会共享 ID。
 - 表格位置属于视图状态，不写入 `ErDiagramData`。
-- 组件样式使用 `.er-chart` / `.er-chart--dark` 局部变量。
+- 主题变量作用域位于 `.er-chart` / `.er-chart--dark`，覆盖这些 CSS 变量即可自定义明暗主题。
 
 ## 许可证
 

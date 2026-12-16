@@ -19,6 +19,7 @@ import DemoEditable from '../../demo/editable.vue';
 - 只读全屏查看：右下角图标把图铺满视口，按 `Esc` 或点击同一图标退出。
 - 全屏编辑：表、字段、关系的新增、编辑和删除。
 - 跨库关系、不同库中的同名表、PK/FK 徽标和视口裁剪。
+- 悬停表或选中关系时聚焦相关关系线；字段行使用细分隔线和高对比度 PK/FK 徽标。
 
 ## 基础用法
 
@@ -79,11 +80,11 @@ const data = ref<ErDiagramData>(createMockData('zh'));
 | `width`          | `string \| number` | `'100%'`                        | 只读态宽度。               |
 | `height`         | `string \| number` | `'600px'`                       | 只读态高度。               |
 | `darkMode`       | `boolean`          | `false`                         | 使用暗色 CSS 变量。        |
-| `lineColor`      | `string`           | `'#3498db'`                     | 关系线、箭头和选中颜色。   |
+| `lineColor`      | `string`           | 浅色 `#2f6fed` / 深色 `#7aa8ff` | 关系线、箭头和选中颜色。   |
 | `minScale`       | `number`           | `0.1`                           | 最小缩放。                 |
 | `maxScale`       | `number`           | `3`                             | 最大缩放。                 |
 | `zoomStep`       | `number`           | `0.1`                           | 滚轮/按钮/键盘缩放步长。   |
-| `maxTableHeight` | `number`           | `200`                           | 表格字段区最大可见高度。   |
+| `maxTableHeight` | `number`           | `220`                           | 表格字段区最大可见高度。   |
 | `fitOnInit`      | `boolean`          | `true`                          | 首次有数据时自动适应视图。 |
 
 ### 事件

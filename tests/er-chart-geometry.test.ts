@@ -49,10 +49,10 @@ describe('er chart geometry', () => {
     }).t1!;
 
     expect(withPrefix.width).toBeGreaterThanOrEqual(withoutPrefix.width);
-    expect(withoutPrefix.width).toBeGreaterThanOrEqual(200);
+    expect(withoutPrefix.width).toBeGreaterThanOrEqual(220);
     expect(withoutPrefix.width).toBeLessThanOrEqual(420);
     expect(withoutPrefix.height).toBe(100);
-    expect(withoutPrefix.bodyHeight).toBe(56);
+    expect(withoutPrefix.bodyHeight).toBe(52);
     expect(withoutPrefix.scrollable).toBe(true);
   });
 
@@ -62,8 +62,8 @@ describe('er chart geometry', () => {
       showDatabasePrefix: false,
     }).t1!;
 
-    expect(metric.height).toBe(72);
-    expect(metric.bodyHeight).toBe(28);
+    expect(metric.height).toBe(78);
+    expect(metric.bodyHeight).toBe(30);
   });
 
   it('resolves anchor sides from relative table positions', () => {
@@ -98,12 +98,12 @@ describe('er chart geometry', () => {
 
     expect(getFieldAnchor(table, metric, 'f3', 'right', position, 0)).toEqual({
       x: 100 + metric.width,
-      y: 222,
+      y: 231,
     });
 
     expect(getFieldAnchor(table, metric, 'f3', 'right', position, 28)).toEqual({
       x: 100 + metric.width,
-      y: 194,
+      y: 203,
     });
 
     const clamped = getFieldAnchor(
@@ -114,7 +114,7 @@ describe('er chart geometry', () => {
       position,
       1000,
     );
-    expect(clamped.y).toBe(166);
+    expect(clamped.y).toBe(171);
 
     const bottomClamped = getFieldAnchor(
       table,
@@ -124,7 +124,7 @@ describe('er chart geometry', () => {
       position,
       0,
     );
-    expect(bottomClamped.y).toBe(278);
+    expect(bottomClamped.y).toBe(277);
   });
 
   it('builds a bezier path with a polygon arrow', () => {

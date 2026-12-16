@@ -15,14 +15,13 @@ const props = defineProps<{
   metrics: Record<string, ErTableMetrics>;
   relationPaths: ErRelationPath[];
   selectedTableId: string | null;
-  selectedRelationId: string | null;
+  activeRelationIds: string[];
   editable: boolean;
   showDatabasePrefix: boolean;
   connectedFieldIds: Record<string, string[]>;
   scrollTops: Record<string, number>;
   gridStyle: Record<string, string>;
   worldStyle: Record<string, string>;
-  lineColor: string;
   zoomStep: number;
 }>();
 
@@ -34,6 +33,8 @@ const emit = defineEmits<{
   (e: 'table-edit', tableId: string): void;
   (e: 'table-scroll', payload: { tableId: string; top: number }): void;
   (e: 'relation-select', relationId: string): void;
+  (e: 'table-hover', tableId: string | null): void;
+  (e: 'relation-hover', relationId: string | null): void;
   (e: 'background-click'): void;
 }>();
 
@@ -184,9 +185,9 @@ function onWheel(event: WheelEvent) {
       <er-relation-layer
         v-if="props.relationPaths.length > 0"
         :paths="props.relationPaths"
-        :selected-relation-id="props.selectedRelationId"
-        :line-color="props.lineColor"
+        :active-relation-ids="props.activeRelationIds"
         @select="emit('relation-select', $event)"
+        @hover="emit('relation-hover', $event)"
       />
 
       <er-table-node
@@ -212,6 +213,8 @@ function onWheel(event: WheelEvent) {
         @select="emit('table-select', table.id)"
         @edit="emit('table-edit', table.id)"
         @scroll="emit('table-scroll', { tableId: table.id, top: $event })"
+        @pointerenter="emit('table-hover', table.id)"
+        @pointerleave="emit('table-hover', null)"
       />
     </div>
   </div>
@@ -226,6 +229,7 @@ function onWheel(event: WheelEvent) {
   cursor: grab;
   touch-action: none;
   user-select: none;
+  transition: background-color 180ms ease;
 }
 
 .er-canvas--panning {
@@ -238,10 +242,10 @@ function onWheel(event: WheelEvent) {
   background-image: radial-gradient(
     circle,
     var(--er-grid-dot) 1px,
-    transparent 1px
+    transparent 1.25px
   );
+  opacity: 0.9;
   pointer-events: none;
-  transition: opacity 120ms ease;
 }
 
 .er-canvas__world {

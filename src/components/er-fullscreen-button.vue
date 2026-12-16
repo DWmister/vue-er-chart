@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ErIcon from './er-icon.vue';
+
 defineOptions({ name: 'ErFullscreenButton' });
 
 const props = defineProps<{
@@ -18,82 +20,52 @@ const label = () => (props.fullscreen ? '退出全屏' : '全屏查看');
     class="er-fullscreen-button"
     :title="label()"
     :aria-label="label()"
+    :aria-pressed="props.fullscreen"
     @pointerdown.stop
     @wheel.stop
     @click="emit('toggle')"
   >
-    <svg
-      v-if="!props.fullscreen"
-      class="er-fullscreen-button__icon"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M6 2H2v4" />
-      <path d="M10 2h4v4" />
-      <path d="M14 10v4h-4" />
-      <path d="M6 14H2v-4" />
-    </svg>
-    <svg
-      v-else
-      class="er-fullscreen-button__icon"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M2 6h4V2" />
-      <path d="M14 6h-4V2" />
-      <path d="M14 10h-4v4" />
-      <path d="M2 10h4v4" />
-    </svg>
+    <ErIcon :name="props.fullscreen ? 'fullscreen-exit' : 'fullscreen'" />
   </button>
 </template>
 
 <style scoped>
 .er-fullscreen-button {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 16px;
+  bottom: 16px;
   z-index: 6;
   display: inline-flex;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid var(--er-card-border);
-  border-radius: 8px;
+  border: 1px solid var(--er-panel-border);
+  border-radius: 11px;
   background: var(--er-panel-bg);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+  box-shadow: var(--er-float-shadow);
   color: var(--er-muted);
   cursor: pointer;
   transition:
-    color 120ms ease,
-    background-color 120ms ease,
-    border-color 120ms ease;
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
 }
 
 .er-fullscreen-button:hover {
-  background: var(--er-header-bg);
+  background: var(--er-surface-2);
   color: var(--er-text);
 }
 
 .er-fullscreen-button:focus-visible {
-  outline: 2px solid var(--er-line-color);
-  outline-offset: 1px;
+  outline: 2px solid var(--er-focus);
+  outline-offset: 2px;
 }
 
-.er-fullscreen-button__icon {
+.er-fullscreen-button svg {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
 }
 </style>

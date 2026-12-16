@@ -224,14 +224,25 @@ export function getConnectedFieldIds(
   return result;
 }
 
+/** 返回参与指定表的字段级关系 ID。 */
+export function getTableRelationIds(
+  data: ErDiagramData,
+  tableId: string,
+): string[] {
+  return data.relations
+    .filter(
+      (relation) =>
+        relation.sourceTableId === tableId ||
+        relation.targetTableId === tableId,
+    )
+    .map((relation) => relation.id);
+}
+
 export function countTableRelations(
   data: ErDiagramData,
   tableId: string,
 ): number {
-  return data.relations.filter(
-    (relation) =>
-      relation.sourceTableId === tableId || relation.targetTableId === tableId,
-  ).length;
+  return getTableRelationIds(data, tableId).length;
 }
 
 export function countFieldRelations(
@@ -248,11 +259,28 @@ export function countFieldRelations(
   ).length;
 }
 
+export interface ErTableNameParts {
+  databasePrefix?: string;
+  name: string;
+}
+
+/** 表名展示的统一拆分：库前缀包含分隔点，是否显示由调用方决定。 */
+export function getTableDisplayNameParts(
+  table: ErTable,
+  showDatabasePrefix: boolean,
+): ErTableNameParts {
+  return {
+    databasePrefix: showDatabasePrefix ? `${table.database}.` : undefined,
+    name: table.name,
+  };
+}
+
 export function getTableDisplayName(
   table: ErTable,
   showDatabasePrefix: boolean,
 ): string {
-  return showDatabasePrefix ? `${table.database}.${table.name}` : table.name;
+  const parts = getTableDisplayNameParts(table, showDatabasePrefix);
+  return `${parts.databasePrefix ?? ''}${parts.name}`;
 }
 
 export function uniqueTableName(

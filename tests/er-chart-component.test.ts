@@ -47,9 +47,11 @@ describe('ErChart read-only component contract', () => {
     expect(source).toContain("defineOptions({ name: 'ErChart' })");
     expect(source).toContain('data: () => ({ tables: [], relations: [] })');
     expect(source).toContain('editable: false');
+    expect(source).toContain('maxTableHeight: 220');
+    expect(source).toContain("import '../styles/er-chart.css'");
     expect(source).toContain('useErCanvas');
     expect(source).toContain('useErDiagram');
-    expect(source).toContain('<er-chart-empty>');
+    expect(source).toContain('<er-chart-empty');
     expect(source).toContain('暂无数据');
     expect(source).not.toContain('dagre');
     expect(source).not.toContain('foreignObject');
@@ -88,6 +90,44 @@ describe('ErChart read-only component contract', () => {
     expect(relations).not.toContain('<defs');
   });
 
+  it('focuses related lines and removes the continuous flow animation', () => {
+    const canvas = erCanvas();
+    const relations = relationLayer();
+    const chart = erChart();
+
+    expect(relations).toContain(
+      "(e: 'hover', relationId: string | null): void;",
+    );
+    expect(relations).toContain('er-relation--active');
+    expect(relations).toContain('er-relation--dim');
+    expect(relations).toContain('activeRelationIds');
+    expect(relations).not.toContain('@keyframes er-relation-flow');
+    expect(relations).not.toContain('animation: er-relation-flow');
+
+    expect(canvas).toContain(
+      "(e: 'table-hover', tableId: string | null): void;",
+    );
+    expect(canvas).toContain(':active-relation-ids="props.activeRelationIds"');
+    expect(chart).toContain('@table-hover="handleTableHover"');
+    expect(chart).toContain(':active-relation-ids="activeRelationIds"');
+  });
+
+  it('uses a solid canvas background without the ambient gradient', () => {
+    const canvas = erCanvas();
+
+    expect(canvas).toContain('background: var(--er-canvas-bg);');
+    expect(canvas).not.toContain('--er-canvas-glow');
+  });
+
+  it('separates adjacent field rows and insets connected highlights', () => {
+    const source = tableNode();
+
+    expect(source).toContain('.er-table__field + .er-table__field::after');
+    expect(source).toContain('--er-row-divider');
+    expect(source).toContain('.er-table__field--connected::before');
+    expect(source).toContain('inset: 1px 0');
+  });
+
   it('renders database prefix, PK/FK badges and scrollable fields', () => {
     const source = tableNode();
 
@@ -110,8 +150,10 @@ describe('ErChart read-only component contract', () => {
     expect(source).toContain('放大');
     expect(source).toContain('缩小');
     expect(source).toContain('退出编辑');
-    expect(source).toContain('+ 新增表');
-    expect(source).toContain('+ 新增关系');
+    expect(source).toContain('title="新增表"');
+    expect(source).toContain('title="新增关系（至少两张表）"');
+    expect(source).toContain('er-button--primary');
+    expect(source).toContain('er-button--soft');
     expect(source).toContain('canCreateRelation');
   });
 
@@ -146,7 +188,9 @@ describe('ErChart read-only component contract', () => {
     expect(source).toContain('viewFullscreen');
     expect(source).toContain('shellFullscreen');
     expect(source).toContain(':disabled="!shellFullscreen"');
-    expect(source).toContain('v-if="!props.editable"');
+    expect(source).toContain(
+      'v-if="!props.editable && diagram.hasTables.value"',
+    );
     expect(source).toContain('onEscape');
     expect(button).toContain('er-fullscreen-button');
     expect(button).toContain('全屏查看');
@@ -182,7 +226,7 @@ describe('ErChart read-only component contract', () => {
     expect(editor).toContain('删除表');
     expect(editor).toContain('保存');
     expect(editor).toContain('取消');
-    expect(editor).toContain('.er-form-button--primary:hover:not(:disabled)');
+    expect(editor).toContain('er-button--primary');
     expect(editor).not.toContain('下一阶段开放');
 
     const meta = tableMetaForm();

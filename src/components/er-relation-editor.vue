@@ -90,7 +90,7 @@ onMounted(() => {
           <span class="er-relation-field__label">源表</span>
           <select
             ref="firstSelectRef"
-            class="er-relation-field__select"
+            class="er-input"
             :value="props.draft.sourceTableId"
             :aria-invalid="Boolean(props.errors.sourceTableId)"
             @change="onSourceTableChange"
@@ -112,7 +112,7 @@ onMounted(() => {
         <label class="er-relation-field">
           <span class="er-relation-field__label">源字段</span>
           <select
-            class="er-relation-field__select"
+            class="er-input"
             :value="props.draft.sourceFieldId"
             :aria-invalid="Boolean(props.errors.sourceFieldId)"
             @change="onSourceFieldChange"
@@ -138,7 +138,7 @@ onMounted(() => {
         <label class="er-relation-field">
           <span class="er-relation-field__label">目标表</span>
           <select
-            class="er-relation-field__select"
+            class="er-input"
             :value="props.draft.targetTableId"
             :aria-invalid="Boolean(props.errors.targetTableId)"
             @change="onTargetTableChange"
@@ -166,7 +166,7 @@ onMounted(() => {
         <label class="er-relation-field">
           <span class="er-relation-field__label">目标字段</span>
           <select
-            class="er-relation-field__select"
+            class="er-input"
             :value="props.draft.targetFieldId"
             :aria-invalid="Boolean(props.errors.targetFieldId)"
             @change="onTargetFieldChange"
@@ -198,25 +198,16 @@ onMounted(() => {
       <button
         v-if="props.mode === 'edit'"
         type="button"
-        class="er-relation-button er-relation-button--danger-text"
+        class="er-button er-button--danger-text"
         @click="emit('delete-relation')"
       >
         删除关系
       </button>
       <div class="er-relation-editor__actions">
-        <button
-          type="button"
-          class="er-relation-button"
-          @click="emit('cancel')"
-        >
+        <button type="button" class="er-button" @click="emit('cancel')">
           取消
         </button>
-        <button
-          type="submit"
-          class="er-relation-button er-relation-button--primary"
-        >
-          保存
-        </button>
+        <button type="submit" class="er-button er-button--primary">保存</button>
       </div>
     </footer>
   </form>
@@ -233,8 +224,10 @@ onMounted(() => {
 .er-relation-editor__body {
   flex: 1;
   min-height: 0;
-  padding: 16px;
+  padding: 18px;
   overflow-y: auto;
+  scrollbar-color: var(--er-panel-border) transparent;
+  scrollbar-width: thin;
 }
 
 .er-relation-editor__footer {
@@ -242,10 +235,10 @@ onMounted(() => {
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  border-top: 1px solid var(--er-card-border);
-  background: var(--er-panel-bg);
   gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--er-panel-border);
+  background: var(--er-panel-bg);
 }
 
 .er-relation-editor__actions {
@@ -255,102 +248,49 @@ onMounted(() => {
 }
 
 .er-relation-section + .er-relation-section {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--er-card-border);
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--er-panel-border);
 }
 
 .er-relation-section__title {
-  margin-bottom: 8px;
+  margin-bottom: 2px;
   color: var(--er-text);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
 }
 
 .er-relation-field {
   display: flex;
   flex-direction: column;
-  margin-top: 8px;
-  gap: 4px;
+  gap: 6px;
+  margin-top: 12px;
 }
 
 .er-relation-field__label {
   color: var(--er-muted);
-  font-size: 10px;
+  font-size: 10.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
 }
 
-.er-relation-field__select {
-  box-sizing: border-box;
-  width: 100%;
-  height: 30px;
-  padding: 0 6px;
-  border: 1px solid var(--er-card-border);
-  border-radius: 5px;
-  background: var(--er-input-bg);
-  color: var(--er-text);
-  font-size: 12px;
-}
-
-.er-relation-field__select option:disabled {
+.er-relation-field .er-input option:disabled {
   color: var(--er-muted);
   background: var(--er-header-bg);
   font-style: italic;
 }
 
-.er-relation-field__select:focus {
-  border-color: var(--er-line-color);
-  outline: 1px solid var(--er-line-color);
-}
-
-.er-relation-field__select[aria-invalid='true'] {
-  border-color: var(--er-danger);
-}
-
 .er-relation-hint {
   margin: 14px 0 0;
   color: var(--er-muted);
-  font-size: 11px;
-  line-height: 1.5;
+  font-size: 10.5px;
+  line-height: 1.55;
 }
 
 .er-relation-error {
   color: var(--er-danger);
   font-size: 10.5px;
   line-height: 1.4;
-}
-
-.er-relation-button {
-  height: 30px;
-  padding: 0 12px;
-  border: 1px solid var(--er-card-border);
-  border-radius: 5px;
-  background: transparent;
-  color: var(--er-text);
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.er-relation-button:hover {
-  background: var(--er-header-bg);
-}
-
-.er-relation-button:focus-visible {
-  outline: 2px solid var(--er-line-color);
-  outline-offset: 1px;
-}
-
-.er-relation-button--primary {
-  border-color: transparent;
-  background: var(--er-primary);
-  color: #ffffff;
-}
-
-.er-relation-button--primary:hover:not(:disabled) {
-  background: #1d4ed8;
-}
-
-.er-relation-button--danger-text {
-  border-color: transparent;
-  color: var(--er-danger);
 }
 </style>
